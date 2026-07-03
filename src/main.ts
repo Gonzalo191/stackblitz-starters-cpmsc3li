@@ -54,6 +54,14 @@ interface Recomendacion {
   accion: string;
 }
 
+interface FilaVenta {
+  producto: string;
+  productoId: string;
+  cantidad: number;
+  precio: number;
+  hora: string;
+}
+
 interface MensajeChat {
   de: 'bot' | 'usuario';
   texto: string;
@@ -69,11 +77,16 @@ type Seccion = 'inicio' | 'venta' | 'mercaderia' | 'gasto' | 'inventario' | 'cue
   template: `
   <div class="telefono">
     <div class="header">
-      <div class="header-fila">
+      <div class="header-fila" *ngIf="seccion!=='inicio'">
         <span class="titulo-app">🛒 BodeYa</span>
         <button class="btn-guia" (click)="toggleGuia()">Guía</button>
       </div>
-      <h1 class="titulo-seccion">{{ tituloSeccion() }}</h1>
+      <h1 class="titulo-seccion" *ngIf="seccion!=='inicio'">{{ tituloSeccion() }}</h1>
+
+      <div class="header-fila header-inicio-fila" *ngIf="seccion==='inicio'">
+        <span class="titulo-app-grande">🛒 BodeYa</span>
+        <button class="btn-guia btn-guia-abs" (click)="toggleGuia()">Guía</button>
+      </div>
     </div>
 
     <div class="guia-panel" *ngIf="guiaAbierta">
@@ -91,9 +104,9 @@ type Seccion = 'inicio' | 'venta' | 'mercaderia' | 'gasto' | 'inventario' | 'cue
 
       <ng-container *ngIf="seccion==='inicio'">
         <div class="grid-inicio">
-          <button class="tarjeta-inicio" (click)="cambiarSeccion('venta')">
-            <span class="inicio-icono-circulo">💬</span>
-            <span class="inicio-label">Registrar venta</span>
+          <button class="tarjeta-inicio tarjeta-inicio-destacada" (click)="cambiarSeccion('venta')">
+            <span class="inicio-icono-circulo inicio-icono-destacado">💬</span>
+            <span class="inicio-label inicio-label-destacado">Registrar venta</span>
           </button>
           <button class="tarjeta-inicio" (click)="cambiarSeccion('mercaderia')">
             <span class="inicio-icono-circulo">📦</span>
@@ -253,15 +266,18 @@ type Seccion = 'inicio' | 'venta' | 'mercaderia' | 'gasto' | 'inventario' | 'cue
           <button class="tab" [class.tab-activo]="filtroCuenta==='anio'" (click)="cambiarFiltroCuenta('anio')">Año</button>
         </div>
 
-        <div class="tarjeta-grafico">
-          <div class="grafico-titulo">INGRESOS (S/)</div>
-          <svg class="grafico-svg" viewBox="0 0 320 110" preserveAspectRatio="none">
-            <polyline [attr.points]="puntosPolyline" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></polyline>
-            <circle *ngFor="let pt of puntosSvg" [attr.cx]="pt.x" [attr.cy]="pt.y" r="3.5" fill="#22c55e"></circle>
-          </svg>
-          <div class="grafico-ejex">
-            <span *ngFor="let et of etiquetasEjeX">{{ et }}</span>
+        <div class="tarjeta-tabla-ventas">
+          <div class="fila-tabla fila-tabla-header">
+            <span class="col-producto">Producto</span>
+            <span class="col-cantidad">Cant.</span>
+            <span class="col-precio">Precio</span>
           </div>
+          <div class="fila-tabla" *ngFor="let f of datosPeriodoActual.filas" (click)="verDetalleFila(f)">
+            <span class="col-producto">{{ f.producto }}</span>
+            <span class="col-cantidad">{{ f.cantidad }}</span>
+            <span class="col-precio">S/ {{ f.precio.toFixed(2) }}</span>
+          </div>
+          <p class="vacio" *ngIf="!datosPeriodoActual.filas.length">Aún no hay ventas registradas en este periodo.</p>
         </div>
       </ng-container>
 
@@ -303,7 +319,7 @@ type Seccion = 'inicio' | 'venta' | 'mercaderia' | 'gasto' | 'inventario' | 'cue
       </button>
     </div>
 
-    <div class="overlay" *ngIf="alertaSeleccionada || productoDetalle || productoEdicionRapida || escaneoAbierto || recomendacionSeleccionada" (click)="cerrarTodosLosModales()">
+    <div class="overlay" *ngIf="alertaSeleccionada || productoDetalle || productoEdicionRapida || escaneoAbierto || recomendacionSeleccionada || filaSeleccionada" (click)="cerrarTodosLosModales()">
       <div class="panel" (click)="$event.stopPropagation()">
 
         <ng-container *ngIf="escaneoAbierto">
@@ -385,6 +401,15 @@ type Seccion = 'inicio' | 'venta' | 'mercaderia' | 'gasto' | 'inventario' | 'cue
           <button class="boton-principal" (click)="cerrarTodosLosModales()">Cerrar</button>
         </ng-container>
 
+        <ng-container *ngIf="filaSeleccionada as f">
+          <h3>{{ f.producto }}</h3>
+          <p>Cantidad: {{ f.cantidad }}</p>
+          <p>Precio: S/ {{ f.precio.toFixed(2) }}</p>
+          <p>Hora de registro: {{ f.hora }}</p>
+          <p>Stock restante: {{ stockDeProducto(f.productoId) }} unidades</p>
+          <button class="boton-principal" (click)="cerrarTodosLosModales()">Cerrar</button>
+        </ng-container>
+
       </div>
     </div>
 
@@ -393,23 +418,29 @@ type Seccion = 'inicio' | 'venta' | 'mercaderia' | 'gasto' | 'inventario' | 'cue
   `,
   styles: [`
     :host {
-      display: block;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       color: #222222;
       background: #e5e7eb;
       min-height: 100vh;
+      padding: 18px 0;
     }
     * { box-sizing: border-box; }
     .telefono {
       width: 390px;
       max-width: 100vw;
-      min-height: 100vh;
+      height: 800px;
+      max-height: 92vh;
       margin: 0 auto;
       background: #f7f7f8;
       display: flex;
       flex-direction: column;
       position: relative;
-      box-shadow: 0 0 24px rgba(0,0,0,0.12);
+      border-radius: 36px;
+      overflow: hidden;
+      box-shadow: 0 10px 34px rgba(0,0,0,0.16);
     }
     .header {
       background: #ffffff;
@@ -438,6 +469,23 @@ type Seccion = 'inicio' | 'venta' | 'mercaderia' | 'gasto' | 'inventario' | 'cue
       border-radius: 20px;
       font-size: 12px;
       font-weight: 600;
+    }
+    .header-inicio-fila {
+      position: relative;
+      justify-content: center;
+      margin-bottom: 0;
+      padding: 4px 0;
+    }
+    .titulo-app-grande {
+      font-weight: 700;
+      font-size: 20px;
+      color: #16a34a;
+    }
+    .btn-guia-abs {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
     }
     .titulo-seccion {
       font-size: 21px;
@@ -649,6 +697,23 @@ type Seccion = 'inicio' | 'venta' | 'mercaderia' | 'gasto' | 'inventario' | 'cue
       border-radius: 999px;
       padding: 1px 6px;
     }
+    .tarjeta-inicio-destacada {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      justify-content: center;
+      min-height: 78px;
+      padding: 18px 16px;
+      background: #22c55e;
+      box-shadow: 0 4px 14px rgba(34,197,94,0.35);
+    }
+    .inicio-icono-destacado {
+      background: rgba(255,255,255,0.25);
+      font-size: 24px;
+    }
+    .inicio-label-destacado {
+      color: #ffffff;
+      font-size: 16px;
+    }
     .tarjeta-info {
       background: #eaf3ff;
       border: 1px solid #bfdcff;
@@ -774,27 +839,40 @@ type Seccion = 'inicio' | 'venta' | 'mercaderia' | 'gasto' | 'inventario' | 'cue
       padding: 4px;
       margin: 14px 0;
     }
-    .tarjeta-grafico {
+    .tarjeta-tabla-ventas {
       background: #ffffff;
       border-radius: 16px;
-      padding: 16px 14px 12px 14px;
+      padding: 4px 14px;
       box-shadow: 0 1px 4px rgba(0,0,0,0.05);
     }
-    .grafico-titulo {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      color: #9ca3af;
-      margin-bottom: 8px;
-    }
-    .grafico-svg { width: 100%; height: 110px; display: block; }
-    .grafico-ejex {
+    .fila-tabla {
       display: flex;
-      justify-content: space-between;
-      margin-top: 4px;
-      padding: 0 2px;
+      align-items: center;
+      gap: 6px;
+      padding: 12px 2px;
+      border-bottom: 1px solid #eceef1;
+      cursor: pointer;
     }
-    .grafico-ejex span { font-size: 10px; color: #9ca3af; }
+    .fila-tabla:last-child { border-bottom: none; }
+    .fila-tabla-header {
+      color: #9ca3af;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      cursor: default;
+    }
+    .col-producto {
+      flex: 1;
+      font-size: 13px;
+      font-weight: 600;
+      color: #222222;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .col-cantidad { width: 38px; text-align: center; font-size: 13px; color: #444444; }
+    .col-precio { width: 66px; text-align: right; font-size: 13px; font-weight: 700; color: #222222; }
     .recomendaciones-titulo {
       font-size: 11px;
       font-weight: 700;
@@ -1006,26 +1084,46 @@ export class AppComponent implements AfterViewChecked {
   gastos: Gasto[] = [];
 
   filtroCuenta: 'dia' | 'semana' | 'mes' | 'anio' = 'dia';
-  datosMockCuenta: { [k in 'semana' | 'mes' | 'anio']: { ventas: number; gastos: number; puntos: { etiqueta: string; valor: number }[] } } = {
+  datosMockCuenta: { [k in 'semana' | 'mes' | 'anio']: { ventas: number; gastos: number; filas: FilaVenta[] } } = {
     semana: {
       ventas: 1850, gastos: 420,
-      puntos: [
-        { etiqueta: 'Lun', valor: 220 }, { etiqueta: 'Mar', valor: 430 }, { etiqueta: 'Mié', valor: 640 },
-        { etiqueta: 'Jue', valor: 900 }, { etiqueta: 'Vie', valor: 1250 }, { etiqueta: 'Sáb', valor: 1600 }, { etiqueta: 'Dom', valor: 1850 }
+      filas: [
+        { producto: 'Pan francés unidad', productoId: 'p5', cantidad: 10, precio: 0.40, hora: 'Lun 08:40' },
+        { producto: 'Coca-Cola 500 ml', productoId: 'p2', cantidad: 3, precio: 3.50, hora: 'Lun 10:15' },
+        { producto: 'Inca Kola 500 ml', productoId: 'p3', cantidad: 2, precio: 3.50, hora: 'Mar 12:05' },
+        { producto: 'Leche Gloria tarro', productoId: 'p4', cantidad: 1, precio: 4.20, hora: 'Mié 09:30' },
+        { producto: 'Aceite Primor 900 ml', productoId: 'p8', cantidad: 1, precio: 9.50, hora: 'Jue 17:20' },
+        { producto: 'Galleta Oreo personal', productoId: 'p9', cantidad: 4, precio: 1.50, hora: 'Vie 16:10' },
+        { producto: 'Agua San Luis 625 ml', productoId: 'p1', cantidad: 5, precio: 2.00, hora: 'Sáb 11:00' },
+        { producto: 'Yogurt Gloria 1 L', productoId: 'p11', cantidad: 2, precio: 7.50, hora: 'Dom 10:45' }
       ]
     },
     mes: {
       ventas: 7400, gastos: 1650,
-      puntos: [
-        { etiqueta: 'Sem 1', valor: 1600 }, { etiqueta: 'Sem 2', valor: 3400 }, { etiqueta: 'Sem 3', valor: 5300 }, { etiqueta: 'Sem 4', valor: 7400 }
+      filas: [
+        { producto: 'Arroz costeño 1 kg', productoId: 'p6', cantidad: 5, precio: 5.00, hora: '03/07 09:10' },
+        { producto: 'Coca-Cola 500 ml', productoId: 'p2', cantidad: 12, precio: 3.50, hora: '07/07 12:30' },
+        { producto: 'Pan francés unidad', productoId: 'p5', cantidad: 30, precio: 0.40, hora: '10/07 08:15' },
+        { producto: 'Aceite Primor 900 ml', productoId: 'p8', cantidad: 4, precio: 9.50, hora: '14/07 17:45' },
+        { producto: 'Fideos Don Vittorio 500 g', productoId: 'p10', cantidad: 6, precio: 4.00, hora: '18/07 11:20' },
+        { producto: 'Atún Florida lata', productoId: 'p12', cantidad: 5, precio: 6.50, hora: '22/07 16:00' },
+        { producto: 'Galleta Oreo personal', productoId: 'p9', cantidad: 10, precio: 1.50, hora: '26/07 15:30' },
+        { producto: 'Leche Gloria tarro', productoId: 'p4', cantidad: 8, precio: 4.20, hora: '29/07 09:50' }
       ]
     },
     anio: {
       ventas: 86500, gastos: 19800,
-      puntos: [
-        { etiqueta: 'Ene', valor: 5200 }, { etiqueta: 'Feb', valor: 11800 }, { etiqueta: 'Mar', valor: 18100 }, { etiqueta: 'Abr', valor: 25300 },
-        { etiqueta: 'May', valor: 32900 }, { etiqueta: 'Jun', valor: 40500 }, { etiqueta: 'Jul', valor: 48200 }, { etiqueta: 'Ago', valor: 55700 },
-        { etiqueta: 'Sep', valor: 63100 }, { etiqueta: 'Oct', valor: 70600 }, { etiqueta: 'Nov', valor: 78200 }, { etiqueta: 'Dic', valor: 86500 }
+      filas: [
+        { producto: 'Coca-Cola 500 ml', productoId: 'p2', cantidad: 40, precio: 3.50, hora: '18/01 10:00' },
+        { producto: 'Pan francés unidad', productoId: 'p5', cantidad: 120, precio: 0.40, hora: '22/02 08:20' },
+        { producto: 'Arroz costeño 1 kg', productoId: 'p6', cantidad: 25, precio: 5.00, hora: '14/03 09:40' },
+        { producto: 'Aceite Primor 900 ml', productoId: 'p8', cantidad: 18, precio: 9.50, hora: '09/04 17:15' },
+        { producto: 'Leche Gloria tarro', productoId: 'p4', cantidad: 30, precio: 4.20, hora: '26/05 09:05' },
+        { producto: 'Yogurt Gloria 1 L', productoId: 'p11', cantidad: 15, precio: 7.50, hora: '11/06 11:30' },
+        { producto: 'Galleta Oreo personal', productoId: 'p9', cantidad: 35, precio: 1.50, hora: '19/07 16:50' },
+        { producto: 'Fideos Don Vittorio 500 g', productoId: 'p10', cantidad: 20, precio: 4.00, hora: '03/09 13:10' },
+        { producto: 'Atún Florida lata', productoId: 'p12', cantidad: 22, precio: 6.50, hora: '27/10 15:25' },
+        { producto: 'Inca Kola 500 ml', productoId: 'p3', cantidad: 28, precio: 3.50, hora: '12/12 10:10' }
       ]
     }
   };
@@ -1052,6 +1150,7 @@ export class AppComponent implements AfterViewChecked {
 
   alertaSeleccionada: Alerta | null = null;
   recomendacionSeleccionada: Recomendacion | null = null;
+  filaSeleccionada: FilaVenta | null = null;
 
   escaneoAbierto = false;
   escaneoContexto: 'venta' | 'mercaderia' = 'venta';
@@ -1062,7 +1161,7 @@ export class AppComponent implements AfterViewChecked {
   mensajeConfirmacion = '';
 
   chatMensajes: MensajeChat[] = [
-    { de: 'bot', texto: 'Hola, soy BodeYa. ¿Qué quieres hacer?', opciones: ['Registrar venta', 'Consultar productos', 'Consultar estado del día', 'Ver alertas', 'Corregir último registro'] }
+    { de: 'bot', texto: 'Hola, soy BodeYa. Escribe el producto que vendiste (ej. 1 coca cola, 2 pan francés)' }
   ];
   chatInput = '';
 
@@ -1097,47 +1196,20 @@ export class AppComponent implements AfterViewChecked {
   get gastosTotal(): number {
     return this.gastos.reduce((s, g) => s + g.monto, 0);
   }
-  get datosPeriodoActual(): { ventas: number; gastos: number; puntos: { etiqueta: string; valor: number }[] } {
+  get datosPeriodoActual(): { ventas: number; gastos: number; filas: FilaVenta[] } {
     if (this.filtroCuenta === 'dia') {
-      const total = this.ventasTotal;
-      const fracciones = [0.12, 0.28, 0.46, 0.65, 0.83, 1];
-      const etiquetas = ['9am', '11am', '1pm', '3pm', '5pm', '7pm'];
-      return {
-        ventas: total,
-        gastos: this.gastosTotal,
-        puntos: etiquetas.map((etiqueta, i) => ({ etiqueta, valor: Math.round(total * fracciones[i]) }))
-      };
+      const filas: FilaVenta[] = [];
+      for (const v of this.ventas) {
+        for (const item of v.items) {
+          filas.push({ producto: item.nombre, productoId: item.productoId, cantidad: item.cantidad, precio: item.precioUnitario, hora: v.hora });
+        }
+      }
+      return { ventas: this.ventasTotal, gastos: this.gastosTotal, filas };
     }
     return this.datosMockCuenta[this.filtroCuenta];
   }
   get ingresosPeriodo(): number {
     return this.datosPeriodoActual.ventas - this.datosPeriodoActual.gastos;
-  }
-  get puntosSvg(): { x: number; y: number }[] {
-    const puntos = this.datosPeriodoActual.puntos;
-    const valores = puntos.map(p => p.valor);
-    const max = Math.max(...valores, 1);
-    const min = Math.min(...valores, 0);
-    const rango = (max - min) || 1;
-    const anchoUtil = 300;
-    const altoUtil = 90;
-    const margenIzq = 10;
-    const margenSup = 8;
-    const n = puntos.length;
-    return puntos.map((p, i) => ({
-      x: margenIzq + (n === 1 ? anchoUtil / 2 : (i * anchoUtil) / (n - 1)),
-      y: margenSup + altoUtil - ((p.valor - min) / rango) * altoUtil
-    }));
-  }
-  get puntosPolyline(): string {
-    return this.puntosSvg.map(p => p.x.toFixed(1) + ',' + p.y.toFixed(1)).join(' ');
-  }
-  get etiquetasEjeX(): string[] {
-    const puntos = this.datosPeriodoActual.puntos;
-    if (this.filtroCuenta === 'anio') {
-      return puntos.filter((_, i) => i % 2 === 0).map(p => p.etiqueta);
-    }
-    return puntos.map(p => p.etiqueta);
   }
   get alertas(): Alerta[] {
     const lista: Alerta[] = [];
@@ -1229,7 +1301,7 @@ export class AppComponent implements AfterViewChecked {
       case 'mercaderia': return 'Ingresar Mercadería';
       case 'gasto': return 'Registrar Gasto';
       case 'inventario': return 'Revisar Inventario';
-      case 'cuenta': return 'Estado de Cuenta';
+      case 'cuenta': return 'Ventas Totales';
       case 'alertas': return 'Ver Alertas';
       default: return '';
     }
@@ -1243,6 +1315,7 @@ export class AppComponent implements AfterViewChecked {
   cerrarTodosLosModales() {
     this.alertaSeleccionada = null;
     this.recomendacionSeleccionada = null;
+    this.filaSeleccionada = null;
     this.productoDetalle = null;
     this.productoEdicionRapida = null;
     this.escaneoAbierto = false;
@@ -1508,6 +1581,15 @@ export class AppComponent implements AfterViewChecked {
 
   verDetalleRecomendacion(r: Recomendacion) {
     this.recomendacionSeleccionada = r;
+  }
+
+  verDetalleFila(f: FilaVenta) {
+    this.filaSeleccionada = f;
+  }
+
+  stockDeProducto(productoId: string): number {
+    const p = this.productos.find(p => p.id === productoId);
+    return p ? p.stock : 0;
   }
 
   cambiarFiltroCuenta(f: 'dia' | 'semana' | 'mes' | 'anio') {
