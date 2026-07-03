@@ -1,10 +1,5 @@
 import { bootstrapApplication } from '@angular/platform-browser';
-import {
-  Component,
-  ViewChild,
-  ElementRef,
-  AfterViewChecked,
-} from '@angular/core';
+import { Component, ViewChild, ElementRef, AfterViewChecked } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -65,14 +60,7 @@ interface MensajeChat {
   opciones?: string[];
 }
 
-type Seccion =
-  | 'inicio'
-  | 'venta'
-  | 'mercaderia'
-  | 'gasto'
-  | 'inventario'
-  | 'cuenta'
-  | 'alertas';
+type Seccion = 'inicio' | 'venta' | 'mercaderia' | 'gasto' | 'inventario' | 'cuenta' | 'alertas';
 
 @Component({
   selector: 'app-root',
@@ -403,8 +391,7 @@ type Seccion =
     <div class="toast" *ngIf="mensajeConfirmacion">{{ mensajeConfirmacion }}</div>
   </div>
   `,
-  styles: [
-    `
+  styles: [`
     :host {
       display: block;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -992,8 +979,7 @@ type Seccion =
       max-width: 340px;
       text-align: center;
     }
-  `,
-  ],
+  `]
 })
 export class AppComponent implements AfterViewChecked {
   @ViewChild('chatScroll') chatScrollRef?: ElementRef<HTMLDivElement>;
@@ -1002,210 +988,46 @@ export class AppComponent implements AfterViewChecked {
   guiaAbierta = false;
 
   productos: Producto[] = [
-    {
-      id: 'p1',
-      nombre: 'Agua San Luis 625 ml',
-      precio: 2.0,
-      stock: 18,
-      stockMinimo: 6,
-      fechaCompra: null,
-      fechaVencimiento: null,
-      prioridadBajoStock: false,
-      sinRotacion: false,
-      palabras: ['agua san luis', 'agua', 'san luis'],
-    },
-    {
-      id: 'p2',
-      nombre: 'Coca-Cola 500 ml',
-      precio: 3.5,
-      stock: 12,
-      stockMinimo: 5,
-      fechaCompra: null,
-      fechaVencimiento: null,
-      prioridadBajoStock: false,
-      sinRotacion: false,
-      palabras: ['coca cola', 'coca-cola', 'coca'],
-    },
-    {
-      id: 'p3',
-      nombre: 'Inca Kola 500 ml',
-      precio: 3.5,
-      stock: 10,
-      stockMinimo: 5,
-      fechaCompra: null,
-      fechaVencimiento: null,
-      prioridadBajoStock: false,
-      sinRotacion: false,
-      palabras: ['inca kola', 'inca'],
-    },
-    {
-      id: 'p4',
-      nombre: 'Leche Gloria tarro',
-      precio: 4.2,
-      stock: 14,
-      stockMinimo: 6,
-      fechaCompra: null,
-      fechaVencimiento: '28/05/2025',
-      prioridadBajoStock: false,
-      sinRotacion: false,
-      palabras: ['leche gloria', 'leche'],
-    },
-    {
-      id: 'p5',
-      nombre: 'Pan francés unidad',
-      precio: 0.4,
-      stock: 40,
-      stockMinimo: 15,
-      fechaCompra: null,
-      fechaVencimiento: null,
-      prioridadBajoStock: false,
-      sinRotacion: false,
-      palabras: ['pan frances', 'pan'],
-    },
-    {
-      id: 'p6',
-      nombre: 'Arroz costeño 1 kg',
-      precio: 5.0,
-      stock: 8,
-      stockMinimo: 4,
-      fechaCompra: null,
-      fechaVencimiento: '15/07/2025',
-      prioridadBajoStock: false,
-      sinRotacion: true,
-      palabras: ['arroz costeno', 'arroz'],
-    },
-    {
-      id: 'p7',
-      nombre: 'Azúcar 1 kg',
-      precio: 4.5,
-      stock: 7,
-      stockMinimo: 4,
-      fechaCompra: null,
-      fechaVencimiento: null,
-      prioridadBajoStock: false,
-      sinRotacion: true,
-      palabras: ['azucar'],
-    },
-    {
-      id: 'p8',
-      nombre: 'Aceite Primor 900 ml',
-      precio: 9.5,
-      stock: 6,
-      stockMinimo: 3,
-      fechaCompra: null,
-      fechaVencimiento: '10/06/2025',
-      prioridadBajoStock: true,
-      sinRotacion: false,
-      palabras: ['aceite primor', 'aceite'],
-    },
-    {
-      id: 'p9',
-      nombre: 'Galleta Oreo personal',
-      precio: 1.5,
-      stock: 20,
-      stockMinimo: 8,
-      fechaCompra: null,
-      fechaVencimiento: '20/06/2025',
-      prioridadBajoStock: false,
-      sinRotacion: true,
-      palabras: [
-        'galleta oreo',
-        'galletas oreo',
-        'oreo',
-        'galleta',
-        'galletas',
-      ],
-    },
-    {
-      id: 'p10',
-      nombre: 'Fideos Don Vittorio 500 g',
-      precio: 4.0,
-      stock: 9,
-      stockMinimo: 4,
-      fechaCompra: null,
-      fechaVencimiento: null,
-      prioridadBajoStock: false,
-      sinRotacion: true,
-      palabras: ['fideos don vittorio', 'fideos', 'vittorio'],
-    },
-    {
-      id: 'p11',
-      nombre: 'Yogurt Gloria 1 L',
-      precio: 7.5,
-      stock: 5,
-      stockMinimo: 3,
-      fechaCompra: null,
-      fechaVencimiento: null,
-      prioridadBajoStock: true,
-      sinRotacion: false,
-      palabras: ['yogurt gloria', 'yogurt'],
-    },
-    {
-      id: 'p12',
-      nombre: 'Atún Florida lata',
-      precio: 6.5,
-      stock: 6,
-      stockMinimo: 3,
-      fechaCompra: null,
-      fechaVencimiento: null,
-      prioridadBajoStock: true,
-      sinRotacion: false,
-      palabras: ['atun florida', 'atun'],
-    },
+    { id: 'p1', nombre: 'Agua San Luis 625 ml', precio: 2.00, stock: 18, stockMinimo: 6, fechaCompra: null, fechaVencimiento: null, prioridadBajoStock: false, sinRotacion: false, palabras: ['agua san luis', 'agua', 'san luis'] },
+    { id: 'p2', nombre: 'Coca-Cola 500 ml', precio: 3.50, stock: 12, stockMinimo: 5, fechaCompra: null, fechaVencimiento: null, prioridadBajoStock: false, sinRotacion: false, palabras: ['coca cola', 'coca-cola', 'coca'] },
+    { id: 'p3', nombre: 'Inca Kola 500 ml', precio: 3.50, stock: 10, stockMinimo: 5, fechaCompra: null, fechaVencimiento: null, prioridadBajoStock: false, sinRotacion: false, palabras: ['inca kola', 'inca'] },
+    { id: 'p4', nombre: 'Leche Gloria tarro', precio: 4.20, stock: 14, stockMinimo: 6, fechaCompra: null, fechaVencimiento: '28/05/2025', prioridadBajoStock: false, sinRotacion: false, palabras: ['leche gloria', 'leche'] },
+    { id: 'p5', nombre: 'Pan francés unidad', precio: 0.40, stock: 40, stockMinimo: 15, fechaCompra: null, fechaVencimiento: null, prioridadBajoStock: false, sinRotacion: false, palabras: ['pan frances', 'pan'] },
+    { id: 'p6', nombre: 'Arroz costeño 1 kg', precio: 5.00, stock: 8, stockMinimo: 4, fechaCompra: null, fechaVencimiento: '15/07/2025', prioridadBajoStock: false, sinRotacion: true, palabras: ['arroz costeno', 'arroz'] },
+    { id: 'p7', nombre: 'Azúcar 1 kg', precio: 4.50, stock: 7, stockMinimo: 4, fechaCompra: null, fechaVencimiento: null, prioridadBajoStock: false, sinRotacion: true, palabras: ['azucar'] },
+    { id: 'p8', nombre: 'Aceite Primor 900 ml', precio: 9.50, stock: 6, stockMinimo: 3, fechaCompra: null, fechaVencimiento: '10/06/2025', prioridadBajoStock: true, sinRotacion: false, palabras: ['aceite primor', 'aceite'] },
+    { id: 'p9', nombre: 'Galleta Oreo personal', precio: 1.50, stock: 20, stockMinimo: 8, fechaCompra: null, fechaVencimiento: '20/06/2025', prioridadBajoStock: false, sinRotacion: true, palabras: ['galleta oreo', 'galletas oreo', 'oreo', 'galleta', 'galletas'] },
+    { id: 'p10', nombre: 'Fideos Don Vittorio 500 g', precio: 4.00, stock: 9, stockMinimo: 4, fechaCompra: null, fechaVencimiento: null, prioridadBajoStock: false, sinRotacion: true, palabras: ['fideos don vittorio', 'fideos', 'vittorio'] },
+    { id: 'p11', nombre: 'Yogurt Gloria 1 L', precio: 7.50, stock: 5, stockMinimo: 3, fechaCompra: null, fechaVencimiento: null, prioridadBajoStock: true, sinRotacion: false, palabras: ['yogurt gloria', 'yogurt'] },
+    { id: 'p12', nombre: 'Atún Florida lata', precio: 6.50, stock: 6, stockMinimo: 3, fechaCompra: null, fechaVencimiento: null, prioridadBajoStock: true, sinRotacion: false, palabras: ['atun florida', 'atun'] }
   ];
 
   ventas: Venta[] = [];
   gastos: Gasto[] = [];
 
   filtroCuenta: 'dia' | 'semana' | 'mes' | 'anio' = 'dia';
-  datosMockCuenta: {
-    [k in 'semana' | 'mes' | 'anio']: {
-      ventas: number;
-      gastos: number;
-      puntos: { etiqueta: string; valor: number }[];
-    };
-  } = {
+  datosMockCuenta: { [k in 'semana' | 'mes' | 'anio']: { ventas: number; gastos: number; puntos: { etiqueta: string; valor: number }[] } } = {
     semana: {
-      ventas: 1850,
-      gastos: 420,
+      ventas: 1850, gastos: 420,
       puntos: [
-        { etiqueta: 'Lun', valor: 220 },
-        { etiqueta: 'Mar', valor: 430 },
-        { etiqueta: 'Mié', valor: 640 },
-        { etiqueta: 'Jue', valor: 900 },
-        { etiqueta: 'Vie', valor: 1250 },
-        { etiqueta: 'Sáb', valor: 1600 },
-        { etiqueta: 'Dom', valor: 1850 },
-      ],
+        { etiqueta: 'Lun', valor: 220 }, { etiqueta: 'Mar', valor: 430 }, { etiqueta: 'Mié', valor: 640 },
+        { etiqueta: 'Jue', valor: 900 }, { etiqueta: 'Vie', valor: 1250 }, { etiqueta: 'Sáb', valor: 1600 }, { etiqueta: 'Dom', valor: 1850 }
+      ]
     },
     mes: {
-      ventas: 7400,
-      gastos: 1650,
+      ventas: 7400, gastos: 1650,
       puntos: [
-        { etiqueta: 'Sem 1', valor: 1600 },
-        { etiqueta: 'Sem 2', valor: 3400 },
-        { etiqueta: 'Sem 3', valor: 5300 },
-        { etiqueta: 'Sem 4', valor: 7400 },
-      ],
+        { etiqueta: 'Sem 1', valor: 1600 }, { etiqueta: 'Sem 2', valor: 3400 }, { etiqueta: 'Sem 3', valor: 5300 }, { etiqueta: 'Sem 4', valor: 7400 }
+      ]
     },
     anio: {
-      ventas: 86500,
-      gastos: 19800,
+      ventas: 86500, gastos: 19800,
       puntos: [
-        { etiqueta: 'Ene', valor: 5200 },
-        { etiqueta: 'Feb', valor: 11800 },
-        { etiqueta: 'Mar', valor: 18100 },
-        { etiqueta: 'Abr', valor: 25300 },
-        { etiqueta: 'May', valor: 32900 },
-        { etiqueta: 'Jun', valor: 40500 },
-        { etiqueta: 'Jul', valor: 48200 },
-        { etiqueta: 'Ago', valor: 55700 },
-        { etiqueta: 'Sep', valor: 63100 },
-        { etiqueta: 'Oct', valor: 70600 },
-        { etiqueta: 'Nov', valor: 78200 },
-        { etiqueta: 'Dic', valor: 86500 },
-      ],
-    },
+        { etiqueta: 'Ene', valor: 5200 }, { etiqueta: 'Feb', valor: 11800 }, { etiqueta: 'Mar', valor: 18100 }, { etiqueta: 'Abr', valor: 25300 },
+        { etiqueta: 'May', valor: 32900 }, { etiqueta: 'Jun', valor: 40500 }, { etiqueta: 'Jul', valor: 48200 }, { etiqueta: 'Ago', valor: 55700 },
+        { etiqueta: 'Sep', valor: 63100 }, { etiqueta: 'Oct', valor: 70600 }, { etiqueta: 'Nov', valor: 78200 }, { etiqueta: 'Dic', valor: 86500 }
+      ]
+    }
   };
 
   ultimaVenta: Venta | null = null;
@@ -1226,12 +1048,7 @@ export class AppComponent implements AfterViewChecked {
   cantidadEdicionRapida = 0;
 
   productoDetalle: Producto | null = null;
-  detalleDraft: {
-    precio: number;
-    stockMinimo: number;
-    fechaCompra: string;
-    fechaVencimiento: string;
-  } = { precio: 0, stockMinimo: 0, fechaCompra: '', fechaVencimiento: '' };
+  detalleDraft: { precio: number; stockMinimo: number; fechaCompra: string; fechaVencimiento: string } = { precio: 0, stockMinimo: 0, fechaCompra: '', fechaVencimiento: '' };
 
   alertaSeleccionada: Alerta | null = null;
   recomendacionSeleccionada: Recomendacion | null = null;
@@ -1245,17 +1062,7 @@ export class AppComponent implements AfterViewChecked {
   mensajeConfirmacion = '';
 
   chatMensajes: MensajeChat[] = [
-    {
-      de: 'bot',
-      texto: 'Hola, soy BodeYa. ¿Qué quieres hacer?',
-      opciones: [
-        'Registrar venta',
-        'Consultar productos',
-        'Consultar estado del día',
-        'Ver alertas',
-        'Corregir último registro',
-      ],
-    },
+    { de: 'bot', texto: 'Hola, soy BodeYa. ¿Qué quieres hacer?', opciones: ['Registrar venta', 'Consultar productos', 'Consultar estado del día', 'Ver alertas', 'Corregir último registro'] }
   ];
   chatInput = '';
 
@@ -1267,14 +1074,13 @@ export class AppComponent implements AfterViewChecked {
     '1 yogurt Gloria 1 L, 1 azúcar 1 kg',
     '2 agua San Luis 625 ml, 1 galleta Oreo personal',
     '1 atún Florida lata, 1 fideos Don Vittorio 500 g',
-    '1 Coca-Cola 500 ml, 2 pan francés, 1 leche Gloria tarro',
+    '1 Coca-Cola 500 ml, 2 pan francés, 1 leche Gloria tarro'
   ];
 
   ngAfterViewChecked() {
     if (this.seccion === 'venta' && this.chatScrollRef) {
       try {
-        this.chatScrollRef.nativeElement.scrollTop =
-          this.chatScrollRef.nativeElement.scrollHeight;
+        this.chatScrollRef.nativeElement.scrollTop = this.chatScrollRef.nativeElement.scrollHeight;
       } catch (e) {}
     }
   }
@@ -1291,11 +1097,7 @@ export class AppComponent implements AfterViewChecked {
   get gastosTotal(): number {
     return this.gastos.reduce((s, g) => s + g.monto, 0);
   }
-  get datosPeriodoActual(): {
-    ventas: number;
-    gastos: number;
-    puntos: { etiqueta: string; valor: number }[];
-  } {
+  get datosPeriodoActual(): { ventas: number; gastos: number; puntos: { etiqueta: string; valor: number }[] } {
     if (this.filtroCuenta === 'dia') {
       const total = this.ventasTotal;
       const fracciones = [0.12, 0.28, 0.46, 0.65, 0.83, 1];
@@ -1303,10 +1105,7 @@ export class AppComponent implements AfterViewChecked {
       return {
         ventas: total,
         gastos: this.gastosTotal,
-        puntos: etiquetas.map((etiqueta, i) => ({
-          etiqueta,
-          valor: Math.round(total * fracciones[i]),
-        })),
+        puntos: etiquetas.map((etiqueta, i) => ({ etiqueta, valor: Math.round(total * fracciones[i]) }))
       };
     }
     return this.datosMockCuenta[this.filtroCuenta];
@@ -1316,10 +1115,10 @@ export class AppComponent implements AfterViewChecked {
   }
   get puntosSvg(): { x: number; y: number }[] {
     const puntos = this.datosPeriodoActual.puntos;
-    const valores = puntos.map((p) => p.valor);
+    const valores = puntos.map(p => p.valor);
     const max = Math.max(...valores, 1);
     const min = Math.min(...valores, 0);
-    const rango = max - min || 1;
+    const rango = (max - min) || 1;
     const anchoUtil = 300;
     const altoUtil = 90;
     const margenIzq = 10;
@@ -1327,59 +1126,46 @@ export class AppComponent implements AfterViewChecked {
     const n = puntos.length;
     return puntos.map((p, i) => ({
       x: margenIzq + (n === 1 ? anchoUtil / 2 : (i * anchoUtil) / (n - 1)),
-      y: margenSup + altoUtil - ((p.valor - min) / rango) * altoUtil,
+      y: margenSup + altoUtil - ((p.valor - min) / rango) * altoUtil
     }));
   }
   get puntosPolyline(): string {
-    return this.puntosSvg
-      .map((p) => p.x.toFixed(1) + ',' + p.y.toFixed(1))
-      .join(' ');
+    return this.puntosSvg.map(p => p.x.toFixed(1) + ',' + p.y.toFixed(1)).join(' ');
   }
   get etiquetasEjeX(): string[] {
     const puntos = this.datosPeriodoActual.puntos;
     if (this.filtroCuenta === 'anio') {
-      return puntos.filter((_, i) => i % 2 === 0).map((p) => p.etiqueta);
+      return puntos.filter((_, i) => i % 2 === 0).map(p => p.etiqueta);
     }
-    return puntos.map((p) => p.etiqueta);
+    return puntos.map(p => p.etiqueta);
   }
   get alertas(): Alerta[] {
     const lista: Alerta[] = [];
-    for (const p of this.productos.filter((p) => this.esBajoStock(p))) {
+    for (const p of this.productos.filter(p => this.esBajoStock(p))) {
       lista.push({
-        tipo: 'stock',
-        icono: '📉',
+        tipo: 'stock', icono: '📉',
         mensaje: p.nombre + ': stock bajo',
-        porque:
-          'Quedan ' +
-          p.stock +
-          ' unidades y el mínimo recomendado es ' +
-          p.stockMinimo +
-          '.',
-        impacto:
-          'Podrías quedarte sin este producto en un momento de alta venta.',
-        accion: 'Reponer pronto en tu próxima compra a proveedor.',
+        porque: 'Quedan ' + p.stock + ' unidades y el mínimo recomendado es ' + p.stockMinimo + '.',
+        impacto: 'Podrías quedarte sin este producto en un momento de alta venta.',
+        accion: 'Reponer pronto en tu próxima compra a proveedor.'
       });
     }
-    for (const p of this.productos.filter((p) => p.fechaVencimiento)) {
+    for (const p of this.productos.filter(p => p.fechaVencimiento)) {
       lista.push({
-        tipo: 'vencimiento',
-        icono: '⏰',
+        tipo: 'vencimiento', icono: '⏰',
         mensaje: p.nombre + ': por vencer',
         porque: 'Vence el ' + p.fechaVencimiento + '.',
-        impacto:
-          'Si no se vende a tiempo, se pierde el producto o el dinero invertido.',
-        accion:
-          'Ofrécelo primero a tus clientes o considera una pequeña rebaja.',
+        impacto: 'Si no se vende a tiempo, se pierde el producto o el dinero invertido.',
+        accion: 'Ofrécelo primero a tus clientes o considera una pequeña rebaja.'
       });
     }
-    for (const p of this.productos.filter((p) => p.sinRotacion)) {
+    for (const p of this.productos.filter(p => p.sinRotacion)) {
       lista.push({
-        tipo: 'rotacion',
-        icono: '🐌',
+        tipo: 'rotacion', icono: '🐌',
         mensaje: p.nombre + ': sin rotación',
         porque: 'Este producto casi no se ha vendido en los últimos días.',
         impacto: 'El dinero invertido en él está inmovilizado.',
-        accion: 'Evalúa una promoción o pausa su reposición por ahora.',
+        accion: 'Evalúa una promoción o pausa su reposición por ahora.'
       });
     }
     return lista;
@@ -1387,34 +1173,25 @@ export class AppComponent implements AfterViewChecked {
 
   get recomendaciones(): Recomendacion[] {
     const lista: Recomendacion[] = [];
-    const bajo = this.productos.find((p) => this.esBajoStock(p));
+    const bajo = this.productos.find(p => this.esBajoStock(p));
     if (bajo) {
       const sugerido = Math.max(6, bajo.stockMinimo * 2);
       lista.push({
         icono: '🛒',
         texto: 'Repón ' + sugerido + ' unidades de ' + bajo.nombre + '.',
-        motivo:
-          'El stock está en ' +
-          bajo.stock +
-          ' unidades, cerca o por debajo del mínimo (' +
-          bajo.stockMinimo +
-          ').',
+        motivo: 'El stock está en ' + bajo.stock + ' unidades, cerca o por debajo del mínimo (' + bajo.stockMinimo + ').',
         impacto: 'Evitas quedarte sin el producto en un momento de alta venta.',
-        accion: 'Agrégalo en tu próxima compra a proveedor.',
+        accion: 'Agrégalo en tu próxima compra a proveedor.'
       });
     }
-    const sinRotacion = this.productos.find((p) => p.sinRotacion);
+    const sinRotacion = this.productos.find(p => p.sinRotacion);
     if (sinRotacion) {
       lista.push({
         icono: '⊗',
         texto: 'No compres más ' + sinRotacion.nombre + ' esta semana.',
-        motivo:
-          'Hay stock suficiente (' +
-          sinRotacion.stock +
-          ' unidades) y baja rotación.',
-        impacto:
-          'Evitas tener dinero inmovilizado en un producto que casi no se vende.',
-        accion: 'Espera antes de volver a comprarlo.',
+        motivo: 'Hay stock suficiente (' + sinRotacion.stock + ' unidades) y baja rotación.',
+        impacto: 'Evitas tener dinero inmovilizado en un producto que casi no se vende.',
+        accion: 'Espera antes de volver a comprarlo.'
       });
     }
     lista.push({
@@ -1422,28 +1199,21 @@ export class AppComponent implements AfterViewChecked {
       texto: 'Promueve gaseosa 500 ml.',
       motivo: 'Es un producto de venta frecuente y buen margen.',
       impacto: 'Puede aumentar tus ventas del día.',
-      accion: 'Ofrécela junto con pan o snacks al momento de cobrar.',
+      accion: 'Ofrécela junto con pan o snacks al momento de cobrar.'
     });
     lista.push({
       icono: '⚖️',
-      texto:
-        'Revisa tus alertas pendientes' +
-        (this.alertas.length ? ' (' + this.alertas.length + ')' : '') +
-        '.',
-      motivo:
-        'Tienes ' +
-        this.alertas.length +
-        ' alerta(s) activa(s) en tu inventario.',
+      texto: 'Revisa tus alertas pendientes' + (this.alertas.length ? ' (' + this.alertas.length + ')' : '') + '.',
+      motivo: 'Tienes ' + this.alertas.length + ' alerta(s) activa(s) en tu inventario.',
       impacto: 'Detectarlas a tiempo evita pérdidas de stock o de dinero.',
-      accion: 'Revisa la sección Alertas y atiende primero las más urgentes.',
+      accion: 'Revisa la sección Alertas y atiende primero las más urgentes.'
     });
     lista.push({
       icono: '♡',
       texto: 'Pequeñas acciones, grandes resultados.',
-      motivo:
-        'Mantener tu inventario y tus ventas al día te da mejor información.',
+      motivo: 'Mantener tu inventario y tus ventas al día te da mejor información.',
       impacto: 'Tomas decisiones más rápidas y con menos errores.',
-      accion: 'Registra tus ventas y gastos apenas ocurran.',
+      accion: 'Registra tus ventas y gastos apenas ocurran.'
     });
     return lista;
   }
@@ -1454,22 +1224,14 @@ export class AppComponent implements AfterViewChecked {
 
   tituloSeccion(): string {
     switch (this.seccion) {
-      case 'inicio':
-        return 'Inicio';
-      case 'venta':
-        return 'Registrar Venta';
-      case 'mercaderia':
-        return 'Ingresar Mercadería';
-      case 'gasto':
-        return 'Registrar Gasto';
-      case 'inventario':
-        return 'Revisar Inventario';
-      case 'cuenta':
-        return 'Estado de Cuenta';
-      case 'alertas':
-        return 'Ver Alertas';
-      default:
-        return '';
+      case 'inicio': return 'Inicio';
+      case 'venta': return 'Registrar Venta';
+      case 'mercaderia': return 'Ingresar Mercadería';
+      case 'gasto': return 'Registrar Gasto';
+      case 'inventario': return 'Revisar Inventario';
+      case 'cuenta': return 'Estado de Cuenta';
+      case 'alertas': return 'Ver Alertas';
+      default: return '';
     }
   }
 
@@ -1494,26 +1256,16 @@ export class AppComponent implements AfterViewChecked {
 
   horaActual(): string {
     const d = new Date();
-    return (
-      d.getHours().toString().padStart(2, '0') +
-      ':' +
-      d.getMinutes().toString().padStart(2, '0')
-    );
+    return d.getHours().toString().padStart(2, '0') + ':' + d.getMinutes().toString().padStart(2, '0');
   }
 
   mostrarMensaje(texto: string) {
     this.mensajeConfirmacion = texto;
-    setTimeout(() => {
-      this.mensajeConfirmacion = '';
-    }, 2200);
+    setTimeout(() => { this.mensajeConfirmacion = ''; }, 2200);
   }
 
   normalizar(texto: string): string {
-    return texto
-      .toLowerCase()
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .trim();
+    return texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
   }
 
   parseCantidadYResto(segmento: string): { cantidad: number; resto: string } {
@@ -1522,26 +1274,10 @@ export class AppComponent implements AfterViewChecked {
     if (matchNum) {
       return { cantidad: parseInt(matchNum[1], 10) || 1, resto: matchNum[2] };
     }
-    const numerosTexto: { [k: string]: number } = {
-      uno: 1,
-      un: 1,
-      una: 1,
-      dos: 2,
-      tres: 3,
-      cuatro: 4,
-      cinco: 5,
-      seis: 6,
-      siete: 7,
-      ocho: 8,
-      nueve: 9,
-      diez: 10,
-    };
+    const numerosTexto: { [k: string]: number } = { uno: 1, un: 1, una: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10 };
     const palabras = normalizado.split(' ');
     if (palabras.length && numerosTexto[palabras[0]]) {
-      return {
-        cantidad: numerosTexto[palabras[0]],
-        resto: palabras.slice(1).join(' '),
-      };
+      return { cantidad: numerosTexto[palabras[0]], resto: palabras.slice(1).join(' ') };
     }
     return { cantidad: 1, resto: normalizado };
   }
@@ -1565,7 +1301,7 @@ export class AppComponent implements AfterViewChecked {
   }
 
   registrarVentaDesdeTexto(texto: string) {
-    const segmentos = texto.split(',').flatMap((s) => s.split(/\sy\s/i));
+    const segmentos = texto.split(',').flatMap(s => s.split(/\sy\s/i));
     const items: ItemVenta[] = [];
     const noReconocidos: string[] = [];
 
@@ -1575,18 +1311,12 @@ export class AppComponent implements AfterViewChecked {
       const { cantidad, resto } = this.parseCantidadYResto(seg);
       const producto = this.buscarProductoPorTexto(resto);
       if (producto) {
-        const existente = items.find((i) => i.productoId === producto.id);
+        const existente = items.find(i => i.productoId === producto.id);
         if (existente) {
           existente.cantidad += cantidad;
           existente.subtotal = existente.cantidad * existente.precioUnitario;
         } else {
-          items.push({
-            productoId: producto.id,
-            nombre: producto.nombre,
-            cantidad,
-            precioUnitario: producto.precio,
-            subtotal: cantidad * producto.precio,
-          });
+          items.push({ productoId: producto.id, nombre: producto.nombre, cantidad, precioUnitario: producto.precio, subtotal: cantidad * producto.precio });
         }
       } else {
         noReconocidos.push(seg);
@@ -1594,14 +1324,12 @@ export class AppComponent implements AfterViewChecked {
     }
 
     if (!items.length) {
-      this.agregarMensajeBot(
-        'No reconocí ningún producto en tu mensaje. ¿Puedes escribirlo así: "2 Coca-Cola 500 ml, 1 pan francés"?'
-      );
+      this.agregarMensajeBot('No reconocí ningún producto en tu mensaje. ¿Puedes escribirlo así: "2 Coca-Cola 500 ml, 1 pan francés"?');
       return;
     }
 
     for (const item of items) {
-      const producto = this.productos.find((p) => p.id === item.productoId);
+      const producto = this.productos.find(p => p.id === item.productoId);
       if (producto) {
         producto.stock = Math.max(0, producto.stock - item.cantidad);
         if (producto.sinRotacion) producto.sinRotacion = false;
@@ -1609,33 +1337,17 @@ export class AppComponent implements AfterViewChecked {
     }
 
     const total = items.reduce((s, i) => s + i.subtotal, 0);
-    const venta: Venta = {
-      id: this.siguienteVentaId++,
-      items,
-      total,
-      hora: this.horaActual(),
-    };
+    const venta: Venta = { id: this.siguienteVentaId++, items, total, hora: this.horaActual() };
     this.ventas.push(venta);
     this.ultimaVenta = venta;
 
     let resumen = 'Venta registrada ✅\n';
     for (const item of items) {
-      resumen +=
-        item.cantidad +
-        ' x ' +
-        item.nombre +
-        ' — S/ ' +
-        item.precioUnitario.toFixed(2) +
-        ' c/u = S/ ' +
-        item.subtotal.toFixed(2) +
-        '\n';
+      resumen += item.cantidad + ' x ' + item.nombre + ' — S/ ' + item.precioUnitario.toFixed(2) + ' c/u = S/ ' + item.subtotal.toFixed(2) + '\n';
     }
     resumen += 'Total: S/ ' + total.toFixed(2);
     if (noReconocidos.length) {
-      resumen +=
-        '\n\nNo reconocí: ' +
-        noReconocidos.join(', ') +
-        '. ¿Puedes precisarlo?';
+      resumen += '\n\nNo reconocí: ' + noReconocidos.join(', ') + '. ¿Puedes precisarlo?';
     }
 
     this.agregarMensajeBot(resumen);
@@ -1648,46 +1360,31 @@ export class AppComponent implements AfterViewChecked {
     }
     const venta = this.ultimaVenta;
     for (const item of venta.items) {
-      const producto = this.productos.find((p) => p.id === item.productoId);
+      const producto = this.productos.find(p => p.id === item.productoId);
       if (producto) producto.stock += item.cantidad;
     }
-    this.ventas = this.ventas.filter((v) => v.id !== venta.id);
-    this.agregarMensajeBot(
-      'Registro corregido ✅. Se devolvió el stock y se actualizaron tus métricas.'
-    );
-    this.ultimaVenta = this.ventas.length
-      ? this.ventas[this.ventas.length - 1]
-      : null;
+    this.ventas = this.ventas.filter(v => v.id !== venta.id);
+    this.agregarMensajeBot('Registro corregido ✅. Se devolvió el stock y se actualizaron tus métricas.');
+    this.ultimaVenta = this.ventas.length ? this.ventas[this.ventas.length - 1] : null;
   }
 
   respuestaProductosFaltantes(): string {
-    const bajos = this.productos.filter((p) => this.esBajoStock(p));
-    if (!bajos.length)
-      return 'Por ahora no tienes productos con stock bajo. Todo en orden.';
+    const bajos = this.productos.filter(p => this.esBajoStock(p));
+    if (!bajos.length) return 'Por ahora no tienes productos con stock bajo. Todo en orden.';
     let texto = 'Estos productos están bajos de stock:\n';
     for (const p of bajos) {
-      texto +=
-        p.nombre + ': quedan ' + p.stock + ' (mínimo ' + p.stockMinimo + ')\n';
+      texto += p.nombre + ': quedan ' + p.stock + ' (mínimo ' + p.stockMinimo + ')\n';
     }
     return texto.trim();
   }
 
   respuestaEstadoDia(): string {
-    return (
-      'Hoy vendiste S/ ' +
-      this.ventasTotal.toFixed(2) +
-      ' en ' +
-      this.numeroVentas +
-      ' ventas.\nTicket promedio: S/ ' +
-      this.ticketPromedio.toFixed(2) +
-      '\nGastos del día: S/ ' +
-      this.gastosTotal.toFixed(2)
-    );
+    return 'Hoy vendiste S/ ' + this.ventasTotal.toFixed(2) + ' en ' + this.numeroVentas + ' ventas.\nTicket promedio: S/ ' + this.ticketPromedio.toFixed(2) + '\nGastos del día: S/ ' + this.gastosTotal.toFixed(2);
   }
 
   respuestaAlertas(): string {
     if (!this.alertas.length) return 'No tienes alertas pendientes.';
-    return this.alertas.map((a) => '• ' + a.mensaje).join('\n');
+    return this.alertas.map(a => '• ' + a.mensaje).join('\n');
   }
 
   agregarMensajeBot(texto: string, opciones?: string[]) {
@@ -1698,27 +1395,14 @@ export class AppComponent implements AfterViewChecked {
     const texto = this.normalizar(textoOriginal);
 
     if (texto === 'registrar venta') {
-      this.agregarMensajeBot(
-        'Escribe los productos y cantidades que vendiste. Por ejemplo: "2 Coca-Cola 500 ml, 1 pan francés".'
-      );
+      this.agregarMensajeBot('Escribe los productos y cantidades que vendiste. Por ejemplo: "2 Coca-Cola 500 ml, 1 pan francés".');
       return;
     }
-    if (
-      texto.includes('consultar producto') ||
-      texto.includes('que me falta') ||
-      texto.includes('que esta bajo') ||
-      texto.includes('bajo de stock') ||
-      texto.includes('me faltan')
-    ) {
+    if (texto.includes('consultar producto') || texto.includes('que me falta') || texto.includes('que esta bajo') || texto.includes('bajo de stock') || texto.includes('me faltan')) {
       this.agregarMensajeBot(this.respuestaProductosFaltantes());
       return;
     }
-    if (
-      texto.includes('estado del dia') ||
-      texto.includes('cuanto vendi') ||
-      texto.includes('como va mi caja') ||
-      texto.includes('consultar estado')
-    ) {
+    if (texto.includes('estado del dia') || texto.includes('cuanto vendi') || texto.includes('como va mi caja') || texto.includes('consultar estado')) {
       this.agregarMensajeBot(this.respuestaEstadoDia());
       return;
     }
@@ -1735,9 +1419,7 @@ export class AppComponent implements AfterViewChecked {
   }
 
   enviarMensaje(textoOpcional?: string) {
-    const mensaje = (
-      textoOpcional !== undefined ? textoOpcional : this.chatInput
-    ).trim();
+    const mensaje = (textoOpcional !== undefined ? textoOpcional : this.chatInput).trim();
     if (!mensaje) return;
     this.chatMensajes.push({ de: 'usuario', texto: mensaje });
     this.chatInput = '';
@@ -1746,7 +1428,7 @@ export class AppComponent implements AfterViewChecked {
 
   confirmarMercaderiaExistente() {
     if (!this.mercProductoId || this.mercCantidad < 1) return;
-    const producto = this.productos.find((p) => p.id === this.mercProductoId);
+    const producto = this.productos.find(p => p.id === this.mercProductoId);
     if (producto) {
       producto.stock += this.mercCantidad;
     }
@@ -1771,7 +1453,7 @@ export class AppComponent implements AfterViewChecked {
       fechaVencimiento: null,
       prioridadBajoStock: false,
       sinRotacion: false,
-      palabras: [normalizado, primeraPalabra],
+      palabras: [normalizado, primeraPalabra]
     });
     this.nuevoNombre = '';
     this.nuevoPrecio = 0;
@@ -1781,11 +1463,7 @@ export class AppComponent implements AfterViewChecked {
 
   confirmarGasto() {
     if (!this.gastoDescripcion.trim() || this.gastoMonto <= 0) return;
-    this.gastos.push({
-      id: this.siguienteGastoId++,
-      descripcion: this.gastoDescripcion.trim(),
-      monto: this.gastoMonto,
-    });
+    this.gastos.push({ id: this.siguienteGastoId++, descripcion: this.gastoDescripcion.trim(), monto: this.gastoMonto });
     this.gastoDescripcion = '';
     this.gastoMonto = 0;
     this.mostrarMensaje('Gasto registrado');
@@ -1810,7 +1488,7 @@ export class AppComponent implements AfterViewChecked {
       precio: p.precio,
       stockMinimo: p.stockMinimo,
       fechaCompra: p.fechaCompra || '',
-      fechaVencimiento: p.fechaVencimiento || '',
+      fechaVencimiento: p.fechaVencimiento || ''
     };
   }
 
@@ -1818,13 +1496,8 @@ export class AppComponent implements AfterViewChecked {
     if (!this.productoDetalle) return;
     this.productoDetalle.precio = this.detalleDraft.precio;
     this.productoDetalle.stockMinimo = this.detalleDraft.stockMinimo;
-    this.productoDetalle.fechaCompra = this.detalleDraft.fechaCompra.trim()
-      ? this.detalleDraft.fechaCompra.trim()
-      : null;
-    this.productoDetalle.fechaVencimiento =
-      this.detalleDraft.fechaVencimiento.trim()
-        ? this.detalleDraft.fechaVencimiento.trim()
-        : null;
+    this.productoDetalle.fechaCompra = this.detalleDraft.fechaCompra.trim() ? this.detalleDraft.fechaCompra.trim() : null;
+    this.productoDetalle.fechaVencimiento = this.detalleDraft.fechaVencimiento.trim() ? this.detalleDraft.fechaVencimiento.trim() : null;
     this.productoDetalle = null;
     this.mostrarMensaje('Producto actualizado');
   }
@@ -1861,8 +1534,7 @@ export class AppComponent implements AfterViewChecked {
   confirmarEscaneo() {
     if (!this.escaneoProductoDetectado) return;
     if (this.escaneoContexto === 'venta') {
-      const texto =
-        this.escaneoCantidad + ' ' + this.escaneoProductoDetectado.nombre;
+      const texto = this.escaneoCantidad + ' ' + this.escaneoProductoDetectado.nombre;
       this.chatMensajes.push({ de: 'usuario', texto: '📷 ' + texto });
       this.registrarVentaDesdeTexto(texto);
     } else {
@@ -1874,4 +1546,19 @@ export class AppComponent implements AfterViewChecked {
   }
 }
 
-bootstrapApplication(AppComponent).catch((err) => console.error(err));
+function configurarViewportMovil() {
+  let meta = document.querySelector('meta[name="viewport"]') as HTMLMetaElement | null;
+  if (!meta) {
+    meta = document.createElement('meta');
+    meta.setAttribute('name', 'viewport');
+    document.head.appendChild(meta);
+  }
+  meta.setAttribute('content', 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no');
+
+  const estilo = document.createElement('style');
+  estilo.textContent = 'html, body { margin: 0; padding: 0; width: 100%; overflow-x: hidden; }';
+  document.head.appendChild(estilo);
+}
+
+configurarViewportMovil();
+bootstrapApplication(AppComponent).catch(err => console.error(err));
