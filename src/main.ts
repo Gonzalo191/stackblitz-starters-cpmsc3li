@@ -104,13 +104,13 @@ type Seccion = 'inicio' | 'venta' | 'mercaderia' | 'gasto' | 'inventario' | 'cue
 
       <ng-container *ngIf="seccion==='inicio'">
         <div class="grid-inicio">
-          <button class="tarjeta-inicio tarjeta-inicio-destacada" (click)="cambiarSeccion('venta')">
+          <button class="tarjeta-inicio tarjeta-inicio-destacada tarjeta-inicio-verde" (click)="cambiarSeccion('venta')">
             <span class="inicio-icono-circulo inicio-icono-destacado">💬</span>
             <span class="inicio-label inicio-label-destacado">Registrar venta</span>
           </button>
-          <button class="tarjeta-inicio" (click)="cambiarSeccion('mercaderia')">
-            <span class="inicio-icono-circulo">📦</span>
-            <span class="inicio-label">Ingresar mercadería</span>
+          <button class="tarjeta-inicio tarjeta-inicio-destacada tarjeta-inicio-amarilla" (click)="cambiarSeccion('mercaderia')">
+            <span class="inicio-icono-circulo inicio-icono-destacado-oscuro">📦</span>
+            <span class="inicio-label inicio-label-destacado-oscura">Ingresar mercadería</span>
           </button>
           <button class="tarjeta-inicio" (click)="cambiarSeccion('gasto')">
             <span class="inicio-icono-circulo">💸</span>
@@ -552,8 +552,8 @@ type Seccion = 'inicio' | 'venta' | 'mercaderia' | 'gasto' | 'inventario' | 'cue
     .chat-caja {
       display: flex;
       flex-direction: column;
-      height: calc(100vh - 210px);
-      min-height: 420px;
+      height: 100%;
+      min-height: 280px;
       background: #ffffff;
       border-radius: 18px;
       overflow: hidden;
@@ -701,17 +701,32 @@ type Seccion = 'inicio' | 'venta' | 'mercaderia' | 'gasto' | 'inventario' | 'cue
       grid-column: 1 / -1;
       flex-direction: row;
       justify-content: center;
+      gap: 14px;
       min-height: 78px;
       padding: 18px 16px;
+    }
+    .tarjeta-inicio-verde {
       background: #22c55e;
       box-shadow: 0 4px 14px rgba(34,197,94,0.35);
     }
+    .tarjeta-inicio-amarilla {
+      background: #f4c542;
+      box-shadow: 0 4px 14px rgba(244,197,66,0.4);
+    }
     .inicio-icono-destacado {
-      background: rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.28);
+      font-size: 24px;
+    }
+    .inicio-icono-destacado-oscuro {
+      background: rgba(58,46,0,0.14);
       font-size: 24px;
     }
     .inicio-label-destacado {
       color: #ffffff;
+      font-size: 16px;
+    }
+    .inicio-label-destacado-oscura {
+      color: #3a2e00;
       font-size: 16px;
     }
     .tarjeta-info {
